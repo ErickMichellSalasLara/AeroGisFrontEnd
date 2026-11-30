@@ -1,0 +1,29 @@
+/*
+ * Panel "Planificar ruta" (arriba a la derecha del mapa, a la izquierda del botón "Capas").
+ * Si choca con otra pieza, basta con cambiar top/right de .planner.
+ */
+.planner { position: absolute; top: 12px; right: 82px; z-index: var(--z-ui); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pl-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: #fff; box-shadow: var(--shadow-card); font-size: 12px; font-weight: 500; color: var(--color-ink); }
+.pl-btn:hover { background: #f6f6f8; }
+.pl-btn[aria-expanded="true"] { background: var(--color-primary); color: #fff; }
+.pl-panel { width: 296px; max-height: calc(100vh - 140px); overflow-y: auto; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 12px; display: flex; flex-direction: column; gap: 10px; color: var(--color-ink); }
+.pl-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.pl-x { border: 0; background: none; padding: 2px; color: #555; display: grid; }
+.pl-panel .field__label { font-size: 12px; }
+.pl-actions { display: flex; gap: 8px; }
+.pl-actions .pl-go { flex: 1; }
+.pl-msg { margin: 0; font-size: 12px; color: var(--color-muted); }
+.pl-msg--err { color: var(--color-danger); }
+.pl-sum { display: flex; flex-direction: column; gap: 6px; background: var(--color-primary-soft); border-radius: var(--radius-sm); padding: 8px 10px; }
+.pl-row { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; }
+.pl-row span { color: var(--color-muted); flex: none; }
+.pl-row b { font-weight: 600; text-align: right; }
+.pl-alert { margin-top: 8px; background: #fff4e0; border: 1px solid var(--color-warning); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 11px; }
+.pl-alert ul { margin: 6px 0 0; padding-left: 18px; }
+.pl-ok { margin-top: 8px; background: #e9f8e6; border-radius: var(--radius-sm); padding: 8px 10px; font-size: 11px; color: var(--color-success-dark); font-weight: 600; }
+@media (max-width: 900px) { .planner { top: 80px; right: 12px; } }
+
+.pl-evitar { font-size: 11px; }
+.pl-sum + .pl-msg { margin-top: 6px; }
+
+.pl-fly { width: 100%; margin-top: 8px; }

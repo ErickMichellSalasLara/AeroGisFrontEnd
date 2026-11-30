@@ -1,0 +1,120 @@
+/*
+ * ESTILOS GLOBALES — tokens de diseño (variables CSS :root), reset, layout y componentes base (.btn, .input, .check, .slider).
+ * Los colores, radios, sombras y tamaños de TODA la app salen de las variables de :root: cambia el diseño editándolas aquí.
+ * Los estilos propios de cada componente están en components/<nombre>/<Nombre>.css.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ============ Design tokens (extraídos de las capturas de Figma) ============ */
+:root {
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Marca / acciones */
+  --color-primary: #5568ff;
+  --color-primary-hover: #4254ea;
+  --color-primary-soft: #eef0ff;
+
+  /* Texto */
+  --color-ink: #1a1a1a;
+  --color-text: #2b2b2b;
+  --color-muted: #6b6f76;
+  --color-placeholder: #8a8d93;
+
+  /* Superficies y bordes */
+  --color-surface: #ffffff;
+  --color-surface-alt: #ededef;
+  --color-border: #d9d9de;
+  --color-border-strong: #b9bac1;
+
+  /* Estados / dominio aeronáutico */
+  --color-success: #4cc03c;
+  --color-success-dark: #39a82b;
+  --color-route: #4cd13b;
+  --color-danger: #ff3b30;
+  --color-danger-fill: #d6293e;
+  --color-warning: #f5a524;
+  --color-pill-gray: #8e8e93;
+  --color-map-bg: #0f1a33;
+
+  /* Radios y sombras */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.16);
+  --shadow-float: 0 8px 28px rgba(15, 23, 42, 0.24);
+
+  /* Layout */
+  --header-h: 44px;
+  --sidebar-w: 300px;
+  --sidebar-rail: 32px;
+
+  --z-ui: 1000;
+  --z-modal: 2000;
+  --z-toast: 3000;
+}
+
+/* ============ Reset ============ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+.hidden { display: none !important; }
+
+/* ============ Layout de aplicación ============ */
+.app { display: grid; grid-template-rows: var(--header-h) 1fr; height: 100vh; }
+.app__body { display: flex; min-height: 0; }
+.map-wrap { position: relative; flex: 1; min-width: 0; background: var(--color-map-bg); }
+.map-root { position: absolute; inset: 0; }
+
+/* ============ Botones ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong); background: var(--color-surface);
+  font-size: 12px; font-weight: 500; transition: background .15s, border-color .15s, transform .05s;
+}
+.btn:hover { background: var(--color-surface-alt); }
+.btn:active { transform: translateY(1px); }
+.btn--dark { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+.btn--dark:hover { background: #000; }
+.btn--primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.btn--primary:hover { background: var(--color-primary-hover); }
+.btn--danger { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+.btn--danger:hover { background: #e02e24; }
+.btn--pill { border-radius: var(--radius-pill); height: 40px; }
+
+/* ============ Campos ============ */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field__label { font-weight: 600; font-size: 13px; color: var(--color-ink); }
+.input {
+  width: 100%; height: 32px; padding: 0 12px; border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm); background: var(--color-surface); font-size: 11px; outline: none;
+}
+.input::placeholder { color: var(--color-placeholder); }
+.input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(85, 104, 255, .15); }
+.input.is-invalid { border-color: var(--color-danger); }
+.field__error { color: var(--color-danger); font-size: 11px; min-height: 0; }
+
+/* Checkbox */
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.check input { appearance: none; width: 14px; height: 14px; margin: 0; border: 1.5px solid #555; border-radius: 3px; display: grid; place-content: center; background: #fff; cursor: pointer; }
+.check input:checked { background: var(--color-primary); border-color: var(--color-primary); }
+.check input:checked::after { content: ''; width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+
+/* Slider con relleno (--fill se actualiza por JS) */
+.slider { --fill: 100%; -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; outline: none; cursor: pointer;
+  background: linear-gradient(to right, var(--color-primary) var(--fill), #8d8e94 var(--fill)); }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 1.5px solid #333; }
+.slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 1.5px solid #333; }
+
+svg { flex: none; }

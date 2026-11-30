@@ -1,0 +1,84 @@
+/*
+ * Estilos del mapa y de los marcadores personalizados (waypoints, marcadores, etiquetas de geocerca, popups). Se complementan con los estilos de Leaflet.
+ */
+
+/* Lienzo de Leaflet: ocupa todo el contenedor (position:absolute; inset:0). */
+.map-canvas { position: absolute; inset: 0; background: var(--color-map-bg); font-family: var(--font-sans); }
+.map-root.is-drawing .map-canvas, .map-root.is-drawing .leaflet-interactive { cursor: crosshair; }
+.map-canvas .leaflet-control-zoom { border: 0; box-shadow: var(--shadow-card); border-radius: 8px; overflow: hidden; }
+.map-canvas .leaflet-control-zoom a { color: var(--color-ink); }
+.map-canvas .leaflet-control-attribution { font-size: 9px; background: rgba(255, 255, 255, .6); }
+
+/* Waypoints */
+.wp-icon, .mk-icon { background: none; border: 0; }
+/* Marcador de waypoint (icono + etiqueta con su nombre). */
+.wp { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; }
+.wp__label { height: 18px; padding: 0 10px; border-radius: 999px; background: var(--color-pill-gray); color: #fff; font-size: 9px; font-weight: 500; line-height: 18px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.wp__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-success); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.wp.is-selected .wp__label { background: var(--color-success); }
+
+/* Marcadores de interés */
+/* Marcador genérico (pin). */
+.mk { position: relative; width: 26px; }
+.mk svg { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+.mk__label { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); white-space: nowrap; background: var(--color-primary); color: #fff; font-size: 9px; padding: 1px 8px; border-radius: 999px; }
+.mk.is-selected svg path { fill: #3646d6; }
+
+/* Etiqueta de geocerca */
+.leaflet-tooltip.gf-label { background: rgba(15, 20, 35, .85); border: 0; color: var(--color-danger); font-family: var(--font-sans); font-size: 10px; font-weight: 500; padding: 2px 10px; border-radius: 999px; box-shadow: none; }
+.leaflet-tooltip.gf-label::before { display: none; }
+.gf-label i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-danger); margin-right: 6px; }
+.leaflet-tooltip.search-label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; border: 0; border-radius: 6px; }
+
+.leaflet-popup-content { font-family: var(--font-sans); font-size: 11px; }
+
+/* Leyenda de las zonas aéreas de la base de datos */
+.zone-legend { background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); padding: 6px 9px; font-family: var(--font-sans); font-size: 10px; font-weight: 500; color: var(--color-ink); display: flex; flex-direction: column; gap: 3px; }
+.zone-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+/*
+ * Estilos del mapa y de los marcadores personalizados (waypoints, marcadores, etiquetas de geocerca, popups). Se complementan con los estilos de Leaflet.
+ */
+
+/* Lienzo de Leaflet: ocupa todo el contenedor (position:absolute; inset:0). */
+.map-canvas { position: absolute; inset: 0; background: var(--color-map-bg); font-family: var(--font-sans); }
+.map-root.is-drawing .map-canvas, .map-root.is-drawing .leaflet-interactive { cursor: crosshair; }
+.map-canvas .leaflet-control-zoom { border: 0; box-shadow: var(--shadow-card); border-radius: 8px; overflow: hidden; }
+.map-canvas .leaflet-control-zoom a { color: var(--color-ink); }
+.map-canvas .leaflet-control-attribution { font-size: 9px; background: rgba(255, 255, 255, .6); }
+
+/* Waypoints */
+.wp-icon, .mk-icon { background: none; border: 0; }
+/* Marcador de waypoint (icono + etiqueta con su nombre). */
+.wp { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; }
+.wp__label { height: 18px; padding: 0 10px; border-radius: 999px; background: var(--color-pill-gray); color: #fff; font-size: 9px; font-weight: 500; line-height: 18px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+.wp__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-success); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
+.wp.is-selected .wp__label { background: var(--color-success); }
+
+/* Marcadores de interés */
+/* Marcador genérico (pin). */
+.mk { position: relative; width: 26px; }
+.mk svg { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+.mk__label { position: absolute; left: 50%; top: -20px; transform: translateX(-50%); white-space: nowrap; background: var(--color-primary); color: #fff; font-size: 9px; padding: 1px 8px; border-radius: 999px; }
+.mk.is-selected svg path { fill: #3646d6; }
+
+/* Etiqueta de geocerca */
+.leaflet-tooltip.gf-label { background: rgba(15, 20, 35, .85); border: 0; color: var(--color-danger); font-family: var(--font-sans); font-size: 10px; font-weight: 500; padding: 2px 10px; border-radius: 999px; box-shadow: none; }
+.leaflet-tooltip.gf-label::before { display: none; }
+.gf-label i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--color-danger); margin-right: 6px; }
+.leaflet-tooltip.search-label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; border: 0; border-radius: 6px; }
+
+.leaflet-popup-content { font-family: var(--font-sans); font-size: 11px; }
+
+/* Leyenda de las zonas aéreas de la base de datos */
+.zone-legend { background: #fff; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); padding: 6px 9px; font-family: var(--font-sans); font-size: 10px; font-weight: 500; color: var(--color-ink); display: flex; flex-direction: column; gap: 3px; }
+.zone-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+
+/* Avión asociado a cada ruta calculada. */
+.plane-marker-wrapper { background: none; border: 0; color: #22d3ee; }
+.plane-icon { width: 28px; height: 28px; display: grid; place-items: center; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .8)); }
+.leaflet-tooltip.plane-tooltip { background: rgba(15, 20, 35, .94); border: 1px solid rgba(34, 211, 238, .55); border-radius: 8px; color: #fff; font-family: var(--font-sans); font-size: 11px; line-height: 1.6; box-shadow: 0 3px 12px rgba(0, 0, 0, .3); }
+.leaflet-tooltip.plane-tooltip::before { border-top-color: rgba(15, 20, 35, .94); }
+.plane-tooltip small { color: #b7c2d5; }
+/* Avión animado que recorre la ruta activa: blanco con halo, para distinguirlo de los vuelos de muestra. */
+.plane-marker-wrapper.live { color: #fff; }
+.plane-marker-wrapper.live .plane-icon { filter: drop-shadow(0 0 6px rgba(34, 211, 238, .95)) drop-shadow(0 1px 3px rgba(0, 0, 0, .8)); }

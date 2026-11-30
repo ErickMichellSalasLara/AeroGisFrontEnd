@@ -1,0 +1,15 @@
+/*
+ * Estilos de las listas del panel lateral (waypoints, rutas, geocercas, marcadores).
+ */
+
+/* Encabezado colapsable de cada sección. */
+.wl-head { display: flex; align-items: center; gap: 6px; width: 100%; border: 0; background: none; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--color-ink); text-align: left; }
+.wl-head svg { transition: transform .15s; }
+.wl-head.is-open svg { transform: rotate(90deg); }
+.wl-head em { margin-left: auto; font-style: normal; font-size: 10px; color: var(--color-muted); background: var(--color-surface-alt); border-radius: 999px; padding: 1px 7px; }
+.wl-item { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 5px 6px 5px 18px; border-radius: 6px; font-size: 11px; text-align: left; color: var(--color-text); }
+.wl-item:hover { background: var(--color-surface-alt); }
+.wl-item svg { color: var(--color-success-dark); }
+.wl-item__name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wl-item__meta { font-size: 10px; color: var(--color-muted); }
+.wl-empty { padding: 2px 0 6px 18px; font-size: 10px; color: var(--color-muted); }

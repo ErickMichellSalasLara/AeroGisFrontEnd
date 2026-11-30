@@ -1,0 +1,29 @@
+/*
+ * Estilos de las tarjetas flotantes de detalle (columna superior izquierda sobre el mapa).
+ */
+
+/* Columna apilada de tarjetas con scroll oculto. */
+.info-stack { position: absolute; top: 12px; left: 12px; z-index: var(--z-ui); display: flex; flex-direction: column; gap: 12px; width: 262px; max-height: calc(100% - 24px); overflow-y: auto; pointer-events: none; scrollbar-width: none; }
+.info-stack::-webkit-scrollbar { display: none; }
+.info-card { pointer-events: auto; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 12px 14px 14px; animation: ic-in .18s ease-out; }
+@keyframes ic-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.ic-head { display: flex; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--color-border); margin-bottom: 8px; }
+.ic-head h3 { font-size: 12px; font-weight: 600; color: var(--color-success-dark); }
+.ic-head p { font-size: 10px; color: var(--color-muted); margin-top: 1px; }
+.ic-close { border: 0; background: none; color: #444; height: 20px; padding: 0; display: grid; place-items: center; }
+.ic-body { display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: var(--color-ink); }
+.ic-row { display: flex; align-items: center; gap: 6px; }
+.ic-row svg { color: var(--color-success-dark); }
+.ic-row--split { gap: 10px; }
+.ic-row--split > span:not(.ic-sep) { display: inline-flex; align-items: center; gap: 6px; }
+.ic-sep { width: 1px; height: 14px; background: var(--color-border-strong); }
+.ic-row--danger { color: var(--color-danger); font-weight: 500; }
+.ic-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); flex: none; }
+.ic-warn { background: #fff4e0; color: #8a5a00; border-radius: 6px; padding: 6px 8px; font-size: 10px; font-weight: 500; }
+.ic-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.ic-actions .btn { height: 28px; font-size: 11px; }
+@media (max-width: 760px) { .info-stack { width: calc(100% - 24px); } }
+
+.ic-sub { margin-top: -4px; padding-left: 19px; font-size: 10px; color: var(--color-muted); }
+
+.ic-fly { width: 100%; margin-top: 8px; }

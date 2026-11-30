@@ -1,0 +1,16 @@
+/*
+ * Estilos del botón "Capas" y su menú de mapas base (esquina superior derecha del mapa).
+ */
+
+/* Contenedor flotante sobre el mapa (z-index: --z-ui). */
+.card-control { position: absolute; top: 12px; right: 12px; z-index: var(--z-ui); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.cc-btn { width: 58px; height: 58px; border: 0; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--color-ink); }
+.cc-btn:hover { background: #f6f6f8; }
+.cc-panel { background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 8px; display: flex; flex-direction: column; gap: 8px; width: 58px; }
+.cc-base { border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cc-thumb { width: 42px; height: 42px; border-radius: 6px; border: 2px solid transparent; display: block; }
+.cc-thumb--sat { background: radial-gradient(circle at 30% 30%, #b09a74, transparent 45%), linear-gradient(135deg, #6f7f4c, #8a6c4a 55%, #5d6a42); }
+.cc-thumb--dark { background: radial-gradient(circle at 70% 70%, #31456e, transparent 50%), linear-gradient(135deg, #1b2a4a, #0f1a33); }
+.cc-name { font-size: 10px; color: var(--color-ink); }
+.cc-base.is-active .cc-thumb { border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(85, 104, 255, .25); }
+.cc-base.is-active .cc-name { color: var(--color-primary); font-weight: 600; text-decoration: underline; }

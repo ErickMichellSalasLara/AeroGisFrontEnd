@@ -1,0 +1,17 @@
+/*
+ * Estilos de la barra de herramientas de dibujo (centrada arriba del mapa).
+ */
+
+/* Contenedor sin eventos de puntero para no bloquear el mapa; solo .dt-bar los recupera. */
+.draw-toolbar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: var(--z-ui); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+/* Barra blanca en forma de píldora con los botones de modo. */
+.dt-bar { pointer-events: auto; display: flex; align-items: center; gap: 2px; background: #fff; border-radius: var(--radius-pill); box-shadow: var(--shadow-card); padding: 4px; }
+.dt-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; height: 30px; padding: 0 10px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; color: var(--color-ink); white-space: nowrap; }
+.dt-btn:hover { background: var(--color-surface-alt); }
+.dt-btn.is-active { background: var(--color-primary); color: #fff; }
+.dt-sep { width: 1px; height: 18px; background: var(--color-border); margin: 0 4px; }
+.dt-status { pointer-events: auto; display: flex; align-items: center; gap: 10px; background: rgba(26, 26, 26, .92); color: #fff; border-radius: var(--radius-md); padding: 6px 8px 6px 14px; font-size: 11px; max-width: min(520px, 90vw); }
+.dt-status .btn { height: 26px; font-size: 11px; padding: 0 10px; }
+.dt-cancel { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4); }
+.dt-cancel:hover { background: rgba(255, 255, 255, .12); }
+@media (max-width: 1100px) { .dt-btn span { display: none; } .dt-btn { padding: 0 9px; } }

@@ -1,0 +1,9 @@
+/*
+ * Estilos de las filas de capa (casilla + slider de opacidad) del gestor de capas.
+ */
+
+/* Una fila por capa; también la reutiliza el panel de clima. */
+.layer-row { margin-bottom: 12px; }
+.layer-row .check { font-size: 11px; font-weight: 500; color: var(--color-ink); }
+.layer-row__slider { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.layer-row__pct { width: 34px; text-align: right; font-size: 10px; color: var(--color-muted); font-variant-numeric: tabular-nums; }

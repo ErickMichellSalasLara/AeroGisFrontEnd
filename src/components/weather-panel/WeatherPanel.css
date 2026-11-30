@@ -1,0 +1,6 @@
+/*
+ * Estilos del panel de clima (selector de producto satelital).
+ */
+
+.wx-select { margin: -2px 0 12px; height: 28px; font-size: 11px; }
+.wx-hint { margin-top: 4px; font-size: 10px; color: var(--color-muted); line-height: 1.5; }

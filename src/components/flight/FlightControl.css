@@ -1,0 +1,13 @@
+/* Controles de la animación del avión (arriba al centro, debajo de la barra de herramientas). */
+.flight-ctl { position: absolute; top: 68px; left: 50%; transform: translateX(-50%); z-index: var(--z-ui); width: 340px; background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; color: var(--color-ink); font-size: 12px; }
+.fc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fc-x { border: 0; background: var(--color-surface-alt); border-radius: 6px; width: 24px; height: 24px; font-size: 10px; color: #555; }
+.fc-x:hover { background: #e8e8ee; }
+.fc-bar { height: 6px; background: var(--color-surface-alt); border-radius: 3px; overflow: hidden; }
+.fc-bar i { display: block; height: 100%; width: 0; background: #22d3ee; border-radius: 3px; }
+.fc-info { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.fc-btns { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fc-toggle { min-width: 112px; }
+.fc-speeds { display: flex; gap: 4px; }
+.fc-speeds button { border: 0; background: var(--color-surface-alt); border-radius: 6px; height: 28px; min-width: 34px; font-size: 11px; font-weight: 600; }
+.fc-speeds button.is-active { background: var(--color-primary); color: #fff; }
